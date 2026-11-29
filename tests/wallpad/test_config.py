@@ -58,6 +58,7 @@ def test_app_config_load(mock_isfile):
         config.load()
 
         # 1. MQTT 설정 검증
+        assert config.mqtt_config is not None
         assert config.mqtt_config.host == "192.168.1.200"
         assert config.wallpad_enabled is True
         assert config.wallpad == "kocom"
@@ -216,6 +217,7 @@ def test_env_var_overrides_options_json(mock_isfile):
         config = AppConfig(options_path="/fake/path.json")
         config.load()
 
+        assert config.mqtt_config is not None
         assert config.mqtt_config.host == "10.0.0.99"
         assert config.mqtt_config.username == "envuser"
         assert config.mqtt_config.password == "envpass"
@@ -227,8 +229,7 @@ def test_env_var_overrides_options_json(mock_isfile):
 
 def _make_config(**kwargs) -> AppConfig:
     """테스트용 AppConfig를 직접 속성 설정으로 생성합니다."""
-    config = AppConfig.__new__(AppConfig)
-    AppConfig.__init__(config)
+    config = AppConfig()
     for key, value in kwargs.items():
         setattr(config, key, value)
     return config
