@@ -13,8 +13,10 @@ VALID_PACKET = "aa5530bc000e00010000ffff000000000000f90d0d"
 INVALID_CHECKSUM = "aa5530bc000e00010000ffff000000000000ff0d0d"
 
 
-def _byte_seq(hex_str: str, stop: Exception | None = None) -> list:
-    seq: list = [bytes.fromhex(hex_str[i : i + 2]) for i in range(0, len(hex_str), 2)]
+def _byte_seq(hex_str: str, stop: BaseException | None = None) -> list[bytes | BaseException]:
+    seq: list[bytes | BaseException] = [
+        bytes.fromhex(hex_str[i : i + 2]) for i in range(0, len(hex_str), 2)
+    ]
     if stop is not None:
         seq.append(stop)
     return seq
@@ -23,7 +25,6 @@ def _byte_seq(hex_str: str, stop: Exception | None = None) -> list:
 @pytest.fixture
 def panel():
     p = Panel.__new__(Panel)
-    p.tick = 0.0
     p.name = "kocom"
     p.transport = AsyncMock()
     p.process_packet = MagicMock()

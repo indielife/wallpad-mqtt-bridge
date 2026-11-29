@@ -13,8 +13,10 @@ INVALID_D08A = "d08a00000100010100000d"  # wrong checksum
 VALID_D18B = "d18b0000010100000000008d"  # grex_ventilator (12 bytes)
 
 
-def _byte_seq(hex_str: str, stop: Exception | None = None) -> list:
-    seq: list = [bytes.fromhex(hex_str[i : i + 2]) for i in range(0, len(hex_str), 2)]
+def _byte_seq(hex_str: str, stop: BaseException | None = None) -> list[bytes | BaseException]:
+    seq: list[bytes | BaseException] = [
+        bytes.fromhex(hex_str[i : i + 2]) for i in range(0, len(hex_str), 2)
+    ]
     if stop is not None:
         seq.append(stop)
     return seq
