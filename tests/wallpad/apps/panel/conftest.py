@@ -87,7 +87,12 @@ def e2e_panel(mock_config):
     """
     mqtt = FakeMqtt()
     transport = _fake_transport()
-    panel = Panel(mock_config, mqtt, transport)
+    panel = Panel(
+        config=mock_config,
+        # 브로커 없이 MQTT 경계를 재현하는 페이크로, 구체 MqttClient 상속은 생략한다.
+        mqtt_client=mqtt,  # pyright: ignore[reportArgumentType]
+        transport=transport,
+    )
     panel.ha_ready.set()
     return panel, mqtt, transport
 
@@ -141,6 +146,11 @@ def e2e_panel_multiroom(mock_config_multiroom):
     """두 방 구성 E2E 패널. 반환: (panel, fake_mqtt, transport)"""
     mqtt = FakeMqtt()
     transport = _fake_transport()
-    panel = Panel(mock_config_multiroom, mqtt, transport)
+    panel = Panel(
+        config=mock_config_multiroom,
+        # 브로커 없이 MQTT 경계를 재현하는 페이크로, 구체 MqttClient 상속은 생략한다.
+        mqtt_client=mqtt,  # pyright: ignore[reportArgumentType]
+        transport=transport,
+    )
     panel.ha_ready.set()
     return panel, mqtt, transport

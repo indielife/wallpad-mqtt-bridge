@@ -77,9 +77,11 @@ def test_panel_make_packet_thermostat_temp_format():
 
     packet = panel.make_packet(DEVICE_THERMOSTAT, "room1", "상태", "", "")
     # 25도 -> 16진수 "19". 패킷의 value(20번째 인덱스) 앞 6글자가 "110019"여야 함
+    assert packet is not None
     assert packet[20:26] == "110019"
 
     # 9도일 경우 "09"로 패딩되는지 추가 검증
     thermo_state["target_temp"].set = 9.0
     packet_single = panel.make_packet(DEVICE_THERMOSTAT, "room1", "상태", "", "")
+    assert packet_single is not None
     assert packet_single[20:26] == "110009"
