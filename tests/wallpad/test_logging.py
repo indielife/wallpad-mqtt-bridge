@@ -1,6 +1,7 @@
 """애드온 진단 로그의 보존·추출 경계를 검증한다."""
 
 import logging
+import logging.handlers
 from pathlib import Path
 from unittest.mock import patch
 
