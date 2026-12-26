@@ -138,10 +138,23 @@ feat: 로그인 기능 추가
 - 키워드 뒤에 콜론을 붙이지 않음
 - 여러 이슈: `Closes #17, #18` 또는 별도 라인
 
-### 커밋 전 검사
+### Git 훅 설치
+
+프로젝트의 개발 의존성을 설치하고 `pre-commit` 명령을 사용할 수 있게 준비합니다.
+새로 클론한 저장소에서는 루트 디렉터리에서 아래 명령을 한 번 실행합니다.
 
 ```bash
-.venv/bin/pre-commit run --all-files
+pre-commit install
+```
+
+이 명령은 저장소 설정에 따라 `pre-commit`, `commit-msg`, `pre-push` 훅을 등록합니다.
+
+### 커밋 전 검사
+
+수동으로 전체 파일을 검사하려면 저장소 루트에서 아래 명령을 실행합니다.
+
+```bash
+pre-commit run --all-files
 ```
 
 pre-commit 훅은 ruff(check·format)·파일 위생 검사와 함께 `pytest`를 실행합니다.
