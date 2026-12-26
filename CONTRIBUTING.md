@@ -132,8 +132,10 @@ feat: 로그인 기능 추가
 
 ### 바닥글(Footer) 규칙
 
-- 이슈 종료: `Closes #<번호>` / 이슈 참조: `Ref #<번호>`
-- 동일 이슈에 `Closes`와 `Ref` 중복 금지
+- 이슈 종료: `Closes #<번호>` / 이슈 참조: `Refs #<번호>`
+- 동일 이슈에 `Closes`와 `Refs` 중복 금지
+- 여러 이슈 참조: `Refs #17, #18`
+- 키워드 뒤에 콜론을 붙이지 않음
 - 여러 이슈: `Closes #17, #18` 또는 별도 라인
 
 ### 커밋 전 검사
@@ -225,8 +227,9 @@ git checkout -b <branch-name>
 
 - [.github/pull_request_template.md](.github/pull_request_template.md) 양식 준수
 - PR 제목 형식: `<emoji> <type>(<scope>): <subject>` — scope 필수
-- `Related issues`에 종료할 이슈는 `Closes #N`, 일부 기여는 `Ref #N`으로 연결합니다.
-- 연결할 이슈가 없으면 해당 절을 생략합니다. 같은 이슈에 `Closes`와 `Ref`를 중복하지 않습니다.
+- `Related issues`에 종료할 이슈는 `Closes #N`, 일부 기여는 `Refs #N`으로 연결합니다.
+- 종료하지 않는 관련 이슈도 `Refs #N`으로 적습니다.
+- 연결할 이슈가 없으면 해당 절을 생략합니다. 같은 이슈에 `Closes`와 `Refs`를 중복하지 않습니다.
 
 #### 이슈와 PR의 작업 단위
 
@@ -240,7 +243,7 @@ PR은 독립적으로 검토·병합할 수 있는 변경 단위로 구성합니
 하나의 PR에 관련 없는 여러 이슈를 묶지 않습니다.
 PR 분할이 계속 늘어나면 이슈의 범위와 완료 조건을 다시 검토합니다.
 
-부분 작업 PR은 `Ref #N`으로 연결합니다.
+부분 작업 PR은 `Refs #N`으로 연결합니다.
 이슈의 남은 완료 조건을 충족하는 PR에서 `Closes #N`을 사용합니다.
 그 PR을 병합할 때 다른 필수 PR도 병합되어 있어야 합니다.
 이슈의 `Outcome`에는 전체 목표 달성 여부·관련 PR·남은 작업을 기록합니다.
@@ -314,7 +317,7 @@ gh issue list --search "<키워드>" --state all
 
 - 이슈·PR 본문의 섹션 제목과 구조 키워드는 영어로 유지합니다.
   설명과 안내 주석은 한국어로 작성합니다.
-  `In`, `Out`, `Depends on`, `Blocks`, `Refs`, `Closes`, `Ref`를 유지합니다.
+  `In`, `Out`, `Depends on`, `Blocks`, `Refs`, `Closes`를 유지합니다.
 - 이슈의 `Background`, `Scope`, `Done when`에 문제·범위·관찰 가능한 완료 조건을 적습니다.
   `Done when`은 체크박스가 아닌 일반 리스트로 작성합니다.
   `Approach`와 `Tasks`는 필요할 때만 작성합니다.
