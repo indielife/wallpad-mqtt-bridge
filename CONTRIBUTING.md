@@ -1,18 +1,18 @@
-# 기여 가이드 (Contributing Guide)
+# Contributing guide
 
 이 레포에 기여할 때 지키는 규칙을 산출물별로 묶었습니다.
 
-- [Git 커밋 메시지 규칙](#git-커밋-메시지-규칙-gitmoji--conventional-commits)
-- [문서 작성 공통 규칙](#문서-작성-공통-규칙)
-- [브랜치](#브랜치)
+- [Commit messages](#commit-messages)
+- [Documentation](#documentation)
+- [Branches](#branches)
 - [Pull Request](#pull-request)
-- [추적 제외 파일 언급 금지](#추적-제외-파일-언급-금지)
-- [이슈](#이슈)
-- [릴리즈](#릴리즈)
+- [Untracked file references](#untracked-file-references)
+- [Issues](#issues)
+- [Releases](#releases)
 
-## Git 커밋 메시지 규칙 (Gitmoji + Conventional Commits)
+## Commit messages
 
-### 커밋 메시지 구조
+### Commit message structure
 
 ```text
 <emoji> <type>(<scope>): <subject>
@@ -22,7 +22,7 @@
 <footer>
 ```
 
-### 제목(Subject) 규칙
+### Commit message subject
 
 - **형식:** `<emoji> <type>(<scope>): <subject>`
 - **이모지:** 유니코드 직접 사용 — 콜론 코드(`:sparkles:`) 사용 금지
@@ -31,7 +31,7 @@
 - **길이:** 영문 기준 50자 이하
 - **subject:** 한국어, 명령조(예: `~ 추가`, `~ 수정`), 끝에 온점 금지
 
-#### 타입 및 이모지 참조표
+#### Types and emojis
 
 | 이모지 | 타입 | 용도 |
 |--------|------|------|
@@ -49,7 +49,7 @@
 | 🎨 | `style` | 스타일 및 포맷팅 |
 | 🚧 | `wip` | 작업 중 (WIP) |
 
-#### 올바른 예시
+#### Valid examples
 
 ```
 ✨ feat(pipeline): KPI 배치 정규화 단계 추가
@@ -58,7 +58,7 @@
 🔧 config(pre-commit): commitizen 훅 설정 추가
 ```
 
-#### 잘못된 예시
+#### Invalid examples
 
 ```
 # ❌ 이모지 누락
@@ -71,7 +71,7 @@ feat: 로그인 기능 추가
 🔧 config: config.yaml 마이그레이션 (#67)
 ```
 
-### 본문(Body) 규칙
+### Commit message body
 
 본문은 나중에 `git log`나 `git blame`으로 커밋 하나만 보는 사람과 에이전트가
 변경 이유를 알 수 있게 작성합니다.
@@ -105,9 +105,9 @@ feat: 로그인 기능 추가
 - 주석만 있는 파일도 빈 파일로 처리
 ```
 
-#### 스쿼시 머지 메시지
+#### Squash merge messages
 
-이 레포는 squash 머지만 허용하므로([PR 규칙](#pull-request-작성-규칙)),
+이 레포는 squash 머지만 허용하므로([PR 규칙](#pull-request-guidelines)),
 머지 커밋 본문은 각 커밋 본문을 이어붙인 것이 아니라 **다시 쓴 요약**입니다.
 형식은 위 본문 규칙을 따르고, PR 전체의 변경 이유와 판단 근거를 정리합니다.
 커밋 수는 본문이 길어져도 되는 근거가 아닙니다.
@@ -119,7 +119,7 @@ feat: 로그인 기능 추가
 - 범위에서 **제외한 것과 그 이유**는 남깁니다 —
   리뷰어가 PR 본문을 다시 열어보지 않아도 되게 합니다.
 
-#### 읽히는 말로 씁니다
+#### Plain language
 
 **영어 용어를 직역하지 않습니다.** 그 분야 용어를 글자 그대로 옮기면
 원문을 아는 사람만 읽힙니다. 우리말로 풀거나, 원어를 그대로 씁니다.
@@ -133,15 +133,15 @@ feat: 로그인 기능 추가
 | 기대치 0인 칸은 값이 아니라 키의 부재로 둠 | 기대치가 0인 달은 칸 자체를 만들지 않음 |
 | 배치 성격의 읽기에 별도 인내심 | 리포트의 읽기는 락을 더 오래 기다림 |
 
-#### 어미는 위치별로 통일합니다
+#### Sentence endings
 
 | 위치 | 어미 |
 |------|------|
-| 제목 | [제목 규칙](#제목subject-규칙)의 명령조. 다체(`~한다`, `~했다`)로 쓰지 않음 |
+| 제목 | [제목 규칙](#commit-message-subject)의 명령조. 다체(`~한다`, `~했다`)로 쓰지 않음 |
 | 이유를 설명하는 문장 | `~한다`체 |
 | 목록 | 명사형 종결. 어색할 경우 음슴체(`~함`, `~음`)를 쓰되 한 메시지 안에서 섞지 않음 |
 
-### 바닥글(Footer) 규칙
+### Commit message footer
 
 - 이슈 종료: `Closes #<번호>` / 이슈 참조: `Refs #<번호>`
 - 동일 이슈에 `Closes`와 `Refs` 중복 금지
@@ -149,7 +149,7 @@ feat: 로그인 기능 추가
 - 키워드 뒤에 콜론을 붙이지 않음
 - 여러 이슈: `Closes #17, #18` 또는 별도 라인
 
-### Git 훅 설치
+### Git hook installation
 
 프로젝트의 개발 의존성을 설치하고 `pre-commit` 명령을 사용할 수 있게 준비합니다.
 새로 클론한 저장소에서는 루트 디렉터리에서 아래 명령을 한 번 실행합니다.
@@ -160,7 +160,7 @@ pre-commit install
 
 이 명령은 저장소 설정에 따라 `pre-commit`, `commit-msg`, `pre-push` 훅을 등록합니다.
 
-### 커밋 전 검사
+### Pre-commit checks
 
 수동으로 전체 파일을 검사하려면 저장소 루트에서 아래 명령을 실행합니다.
 
@@ -172,20 +172,20 @@ pre-commit 훅은 ruff(check·format)·파일 위생 검사와 함께 `pytest`�
 커밋이 성립하려면 테스트가 모두 통과해야 하며, 이는 한 PR 안에서 테스트가 깨진 채로
 커밋이 누적되는 것을 로컬에서 미리 차단합니다. (CI는 push된 브랜치 최종 상태를 별도로 검증합니다.)
 
-## 문서 작성 공통 규칙
+## Documentation
 
-### 줄바꿈 정책
+### Line wrapping
 
 작성물의 종류(surface)마다 렌더링·diff 특성이 달라 줄바꿈 기준을 다르게 적용합니다.
 
 | Surface | 줄바꿈 | 근거 / 강제 수단 |
 |---------|--------|------------------|
 | 코드 | hard wrap | `ruff.toml`의 `line-length`가 SoT(현재 100). ruff가 강제 |
-| 커밋 메시지 | hard wrap | [제목](#제목subject-규칙) 50자·[본문](#본문body-규칙) 72칼럼 |
+| 커밋 메시지 | hard wrap | [제목](#commit-message-subject) 50자·[본문](#commit-message-body) 72칼럼 |
 | 마크다운 문서 | 한 문장 한 줄. 100칼럼은 문장이 길다는 신호 | 실제 개행으로 git diff·blame이 문장 단위로 떨어지게 함 (아래 세부 규칙) |
 | Issue / PR 본문 | no wrap | GitHub 코멘트는 문단 내 단일 개행을 `<br>`로 렌더 |
 
-#### 마크다운 hard wrap 세부 규칙
+#### Markdown wrapping details
 
 - **한 문장을 한 줄로 둡니다.** 이것이 정책의 본체입니다.
   개행이 문장 경계에 맞으면 git diff·blame·머지 충돌이 문장 단위로 떨어집니다.
@@ -206,7 +206,17 @@ pre-commit 훅은 ruff(check·format)·파일 위생 검사와 함께 `pytest`�
   한글 단어 중간에서 접으면 렌더 시 공백이 끼어 단어가 깨집니다.
 - 리스트·표·코드블록처럼 개행이 구조적 의미를 갖는 곳은 reflow하지 않습니다.
 
-### 문서 계층과 클래스명
+### Section headings
+
+Markdown 문서의 제목과 섹션 제목은 짧은 영어 명사구로 쓰고, 본문은 한국어로 작성합니다.
+한글 제목의 앵커는 브라우저에서 주소를 복사할 때 퍼센트 인코딩되어 읽을 수 없기 때문입니다.
+
+- 첫 단어와 고유명사만 대문자로 시작합니다.
+- 제목을 바꾸면 그 앵커를 가리키는 문서와 코드 주석의 링크도 함께 고칩니다.
+- 개별 ADR과 조사·실측·릴리즈 기록은 작성 당시의 제목을 유지합니다.
+  새 기록은 같은 종류의 기존 문서 형식을 따릅니다.
+
+### Document layers and class names
 
 클래스 rename이 문서 정합성을 깨지 않도록, 구체성이 사는 위치를 계층으로 고정합니다.
 
@@ -226,9 +236,9 @@ pre-commit 훅은 ruff(check·format)·파일 위생 검사와 함께 `pytest`�
   churn이 잦으므로 상위 문서에서는 역할("시리얼/소켓 transport", "재연결·버스중재 데코레이터",
   "기기 빌더")로 부르고, 구체 클래스명의 전체 인벤토리와 시퀀스는 하위 문서·코드가 소유합니다.
 
-## 브랜치
+## Branches
 
-### 브랜치 명명 규칙
+### Branch naming
 
 - 이슈가 있는 작업: `<type>/<issue-number>-<description>`
 - 이슈 없이 진행하는 작업: `<type>/<description>`
@@ -237,7 +247,7 @@ pre-commit 훅은 ruff(check·format)·파일 위생 검사와 함께 `pytest`�
 - description은 영어 소문자 + 하이픈 (kebab-case)
 - 예시: `feat/12-add-boiler`, `fix/34-checksum-error`, `docs/45-update-readme`
 
-#### 브랜치 생성 전 원격 동기화
+#### Remote sync before branching
 
 ```bash
 git fetch origin
@@ -247,7 +257,7 @@ git checkout -b <branch-name>
 
 ## Pull Request
 
-### Pull Request 작성 규칙
+### Pull request guidelines
 
 - [.github/pull_request_template.md](.github/pull_request_template.md) 양식 준수
 - PR 제목 형식: `<emoji> <type>(<scope>): <subject>` — scope 필수
@@ -255,7 +265,7 @@ git checkout -b <branch-name>
 - 종료하지 않는 관련 이슈도 `Refs #N`으로 적습니다.
 - 연결할 이슈가 없으면 해당 절을 생략합니다. 같은 이슈에 `Closes`와 `Refs`를 중복하지 않습니다.
 
-#### 이슈와 PR의 작업 단위
+#### Issue and PR scope
 
 이슈는 하나의 응집된 문제와 관찰 가능한 완료 조건을 다룹니다.
 PR은 독립적으로 검토·병합할 수 있는 변경 단위로 구성합니다.
@@ -272,7 +282,7 @@ PR 분할이 계속 늘어나면 이슈의 범위와 완료 조건을 다시 검
 그 PR을 병합할 때 다른 필수 PR도 병합되어 있어야 합니다.
 이슈의 `Outcome`에는 전체 목표 달성 여부·관련 PR·남은 작업을 기록합니다.
 
-#### PR 제목 작성 기준
+#### PR titles
 
 이 레포는 squash 머지만 허용하므로 **머지 커밋 제목 = PR 제목**입니다.
 이슈 제목은 해결할 문제나 목표를, PR 제목은 해당 PR의 변경 내용을 요약합니다.
@@ -287,7 +297,7 @@ PR 제목은 gitmoji·타입·scope·비어 있지 않은 변경 요약을 포�
 
 제목에는 `(#N)`을 쓰지 않습니다 — squash 머지 시 GitHub이 자동으로 붙입니다.
 
-#### 제목 보정·검사 자동화
+#### Automated title checks
 
 `pr-title.yml` 워크플로가 [scripts/pr_title.py](scripts/pr_title.py)로 PR 제목을 점검합니다.
 검사 입력은 PR 제목뿐입니다.
@@ -306,16 +316,16 @@ scope는 작성자가 변경 대상을 공백 없이 직접 적어야 합니다.
 | 알 수 없는 타입·빈 변경 요약·잘못된 형식 | 실패 |
 
 이모지-타입 매핑의 SoT는 commit-msg 훅이 쓰는 `cz-conventional-gitmoji` 테이블이며,
-위 [타입 및 이모지 참조표](#타입-및-이모지-참조표)가 그 테이블과 어긋나면 pytest가 실패합니다.
+위 [타입 및 이모지 참조표](#types-and-emojis)가 그 테이블과 어긋나면 pytest가 실패합니다.
 
-## 추적 제외 파일 언급 금지
+## Untracked file references
 
 `.gitignore` 대상 파일(`.env` 등)은
 커밋 메시지·PR 어디에도 언급하지 않습니다.
 
-## 이슈
+## Issues
 
-### 이슈 생성 전 중복 확인
+### Duplicate issue check
 
 새 이슈를 만들기 전에 관련 키워드로 기존 이슈를 검색해 중복 여부를
 확인합니다.
@@ -327,7 +337,7 @@ gh issue list --search "<키워드>" --state all
 번호가 이미 정해져 논의를 거친 이슈(사용자가 번호를 직접 지정한 경우)는
 생략합니다.
 
-### 이슈 템플릿 선택 기준
+### Issue template selection
 
 | 템플릿 | 선택 기준 |
 |--------|-----------|
@@ -337,7 +347,7 @@ gh issue list --search "<키워드>" --state all
 | `chore` | 유지보수, 설정 변경, 의존성 업데이트, 문서 작업 |
 | `spike` | 구현 전 조사·실험으로 판단 근거를 확보하는 작업 |
 
-### 이슈·PR 템플릿 작성
+### Issue and PR templates
 
 - 이슈·PR 본문의 섹션 제목과 구조 키워드는 영어로 유지합니다.
   설명과 안내 주석은 한국어로 작성합니다.
@@ -362,7 +372,7 @@ gh issue list --search "<키워드>" --state all
   미검증 범위와 완료 판단에 미치는 영향은 `Limitations and follow-up`에 적습니다.
 - 이슈의 `Outcome`에는 목표 달성 여부·최종 결정·검증 요약·관련 PR을 기록합니다.
   남은 작업과 이슈 종료 가능 여부, PR 없이 끝난 작업의 결과와 근거도 포함합니다.
-  기록·갱신 시점은 [개발 워크플로우](docs/workflow.md#결과-기록과-종료)를 따릅니다.
+  기록·갱신 시점은 [개발 워크플로우](docs/workflow.md#outcome-and-closure)를 따릅니다.
   작은 작업은 결과 한 문장과 근거 링크로 충분하며 검증 상세는 PR·조사 기록에 연결합니다.
 - `spike`는 조사 질문·방법·종료 기준과 확인한 사실·추정·미검증 범위를 구분합니다.
   채택·보류·기각도 유효한 결론이며 채택안 구현 성공을 조사 완료 조건으로 두지 않습니다.
@@ -370,7 +380,7 @@ gh issue list --search "<키워드>" --state all
 
 `spike`는 기존 `chore:` 제목과 `type:chore` 라벨을 사용합니다.
 
-## 릴리즈
+## Releases
 
 릴리즈는 [릴리즈 절차](docs/release.md)를 따릅니다.
 릴리즈 노트를 먼저 작성·검토하고 최종 검증 후 태그를 발행한 뒤,

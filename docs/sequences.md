@@ -1,4 +1,4 @@
-# 주요 시나리오 시퀀스 다이어그램
+# Sequence diagrams
 
 > **스레드 구분**
 > - **paho thread**: MQTT 콜백(`on_connect`, `on_message`)이 실행되는 paho 내부 스레드
@@ -6,7 +6,7 @@
 
 ---
 
-## 초기화
+## Initialization
 
 브릿지는 HA가 discovery를 확인하기 전까지 제어 명령 처리와 RS485 폴링을 차단한다.
 `ha_ready`(`asyncio.Event`)가 그 게이트 역할을 한다.
@@ -49,7 +49,7 @@ sequenceDiagram
 
 ---
 
-## HA to Panel (제어 명령)
+## HA to Panel (control commands)
 
 HA 제어 명령이 내려오면 대상 `CategoryController`가 목표 상태를 기록하고,
 `StateSynchronizer` 다음 순회 시 RS485 패킷을 전송한다.
@@ -85,7 +85,7 @@ sequenceDiagram
 
 ---
 
-## 난방 명령 확인
+## Heating command confirmation
 
 난방 명령은 이벤트 루프에서 처리하며 `HeatingCommandTracker`가 방별 현재 요청을 추적한다.
 `StateSynchronizer`는 필드별 전송 대신 모드·온도를 포함한 프레임을 한 번 전송한다.
@@ -125,7 +125,7 @@ HA 디버그 입력은 기기 응답 확인에서 제외한다. 송신 중 도�
 
 ---
 
-## Panel to HA (상태 모니터링)
+## Panel to HA (state monitoring)
 
 RS485 버스에서 패킷을 수신하면 파싱 후 HA에 상태를 발행한다.
 

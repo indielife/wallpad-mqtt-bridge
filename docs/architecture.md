@@ -4,7 +4,7 @@
 
 ---
 
-## 개요 (Overview)
+## Overview
 
 이 프로젝트는 월패드의 RS485 통신 라인(EW11 등 Wifi to RS485 게이트웨이 경유)을 모니터링하여 가전기기의 상태를 Home Assistant로 전송하고, 반대로 Home Assistant에서 내려오는 제어 명령을 RS485 패킷으로 변환하여 기기들을 제어하는 **MQTT-RS485 브릿지** 역할을 합니다.
 
@@ -22,12 +22,12 @@ graph LR
 
 ---
 
-## 주요 구성 요소 (Key Components)
+## Key components
 
 > **의존성 방향 규칙 (Dependency Rule):**
 > 프로젝트의 의존성은 항상 `apps/` 계층에서 인프라·공유 계층(`transport/`, `protocol/`, `mqtt/`, `ha/` 등) 방향으로 단방향으로 흐릅니다. 이 계층들은 `apps/` 계층의 세부 구현을 알지 못하며 직접 참조해서는 안 됩니다.
 
-### Transport 계층 (`src/wallpad/transport/`)
+### Transport layer (`src/wallpad/transport/`)
 
 연결 생성과 비동기 I/O 추상화를 담당합니다. 기기 클래스(`Panel`, `Ventilator`)는 transport를 직접 생성하지 않고, 팩토리 함수가 생성한 인스턴스를 주입받습니다.
 
@@ -44,7 +44,7 @@ graph LR
   - `create_panel_transport(config)` — 설정의 `comm_type`에 따라 `SerialTransport` 또는 `SocketTransport`를 만들고, `ReconnectingTransport` → `BusArbitrationTransport` 순으로 감싸 반환합니다.
   - `create_ventilator_transports(config)` — Ventilator용 ctrl/unit transport 쌍을 생성합니다. (버스 중재 없이 `ReconnectingTransport`만 적용 — MITM 프록시 구조상 버스 경합이 없습니다.)
 
-### 기기 계층
+### Device layer
 
 - **[`Panel`](../src/wallpad/apps/panel/panel.py) 클래스**
   - 이 프로젝트의 코어 모듈입니다.
@@ -79,9 +79,9 @@ graph LR
 
 ---
 
-## 핵심 데이터 흐름 (Data Flow)
+## Data flow
 
-### RS485 ➡️ Home Assistant (상태 모니터링)
+### RS485 to Home Assistant (state monitoring)
 
 1. **패킷 수신 태스크 (`receive_packets()`)**
    - `transport.read(1)`로 시리얼/소켓 연결에서 바이트를 한 개씩 읽어 버퍼에 쌓습니다.
@@ -97,7 +97,7 @@ graph LR
 
 ---
 
-### Home Assistant ➡️ RS485 (기기 제어)
+### Home Assistant to RS485 (device control)
 
 1. **제어 명령 수신 (`on_message` & `parse_message`)**
    - Home Assistant 대시보드나 자동화 규칙에 의해 기기 제어가 트리거되면, HA는 MQTT 제어 토픽으로 메시지를 발행합니다.
@@ -113,7 +113,7 @@ graph LR
    - 패킷 생성은 `Panel.make_packet()`이 `controller_map`으로 대상 `CategoryController`를 찾아 위임하고, 컨트롤러가 자기 상태(`RoomState`)를 사용해 `make_packet()`으로 **RS485 Hex 패킷**을 직접 조립하는 흐름으로 이뤄집니다.
    - 최종적으로 `transport.write_if_idle()`를 통해, 버스가 정숙할 때만 EW11(시리얼/소켓)로 데이터를 내보냅니다. 확인 응답이 없으면 워커가 정책에 따라 재전송합니다.
 
-### 난방 명령 확인
+### Heating command confirmation
 
 난방은 방별로 하나의 요청을 추적하며, 모드·목표 온도를 한 제어 프레임으로 전송합니다.
 HA의 낙관적 표시는 유지하고, 실제 송신 이후 받은 유효 상태가 요청값과 일치하는지 확인합니다.
@@ -129,7 +129,7 @@ HA의 낙관적 표시는 유지하고, 실제 송신 이후 받은 유효 상�
 
 ---
 
-## HA MQTT Discovery (자동 기기 등록)
+## HA MQTT Discovery
 
 Panel과 Ventilator는 discovery 발행·`restart`/`remove` 기동 핸들러를 각자 구현하지 않고, 공용 컴포넌트인 [`HaDiscoveryCoordinator`](../src/wallpad/ha/discovery.py)를 조립해 사용합니다. Panel처럼 발행 후 에코 기반 준비 핸드셰이크가 필요한 쪽은 서브클래스 [`HandshakeHaDiscoveryCoordinator`](../src/wallpad/ha/discovery.py)를 씁니다.
 
@@ -142,11 +142,11 @@ Panel과 Ventilator는 discovery 발행·`restart`/`remove` 기동 핸들러를 
 
 ---
 
-## Panel vs Ventilator 비교 (Panel vs Ventilator Comparison)
+## Panel vs Ventilator
 
 이 프로젝트는 월패드 연동을 위한 `Panel` 모듈과 전열교환기 연동을 위한 `Ventilator` 모듈을 모두 포함하고 있으며, 두 모듈은 대상 기기와 통신 방식에서 큰 차이가 있습니다.
 
-### 동작 차이 요약
+### Behavior differences
 
 | 구분 | [Panel 클래스](../src/wallpad/apps/panel/panel.py) | [Ventilator 클래스](../src/wallpad/apps/ventilator/ventilator.py) |
 | :--- | :--- | :--- |
@@ -156,7 +156,7 @@ Panel과 Ventilator는 discovery 발행·`restart`/`remove` 기동 핸들러를 
 | **버스 중재** | 필요 (`BusArbitrationTransport`로 정숙 시에만 쓰기) | 불필요 (독립된 두 회선을 각각 소유) |
 | **상태 스캔** | 필요 (`StateSynchronizer` 폴링 루프 동작) | 불필요 (양방향 실시간 수집 패킷 이용) |
 
-### Ventilator의 프록시(Proxy) 작동 방식
+### Ventilator proxy behavior
 
 그렉스 환기 시스템은 **벽 조절기(Controller)**와 **천장 환기 유닛 본체(Ventilator)** 간의 통신 선을 잘라 브릿지의 독립된 두 시리얼 포트에 각각 연결하여 중간자(MITM) 형태로 패킷을 가로채고 전달합니다. 브릿지는 두 회선 각각에 대해 `receive_packets()` 태스크를 띄워 동시에 수신합니다.
 

@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/indielife/wallpad-mqtt-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/indielife/wallpad-mqtt-bridge/actions/workflows/ci.yml)
 
-## 지원 제조사 (Supported Manufacturers)
+## Supported manufacturers
 
 현재 이 애드온이 지원하는 월패드 제조사는 다음과 같습니다.
 - **Kocom (코콤)**
 
-## 설정 가이드 (Configuration)
+## Configuration
 
 애드온 설정 탭에서 다음과 같이 기본 설정 항목을 입력합니다.
 
@@ -86,7 +86,7 @@ rooms:
   - **Port**: 변환기에 설정한 소켓 포트 번호를 입력합니다. (기본값: `8899`)
 - **Default Speed**: 기본 환기 속도 선택 (`low`, `medium`, `high` 등. 기본값: `low`)
 
-## 문서 (Documentation)
+## Documentation
 
 프로젝트에 대한 상세한 가이드는 다음 문서들을 참고하세요.
 

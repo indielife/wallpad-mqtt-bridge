@@ -1,10 +1,10 @@
-# 개발 워크플로우
+# Development workflow
 
 작업의 착수·요구사항 합의·계획 검수·Workpad·리뷰·재개·종료 절차를 관리합니다.
 언어·실행 환경·필수 검사는 [AGENTS.md](../AGENTS.md)를 따릅니다.
 브랜치·커밋·이슈·PR 작성 기준은 [CONTRIBUTING.md](../CONTRIBUTING.md)를 따릅니다.
 
-## 작업 시작과 계획 검수
+## Task start and plan review
 
 작업을 시작하면 사용자 요청과 관련 이슈·코드·문서를 먼저 확인합니다.
 범위와 완료 조건이 명확하면 불필요한 사전 질문 없이 계획을 수립합니다.
@@ -25,9 +25,9 @@
 사용자 판단이 필요한 변경은 구현 전에 확인합니다.
 
 새 이슈를 직접 만들어야 할 때는 먼저 중복 여부를 확인합니다.
-방법은 [이슈 생성 전 중복 확인](../CONTRIBUTING.md#이슈-생성-전-중복-확인)을 따릅니다.
+방법은 [이슈 생성 전 중복 확인](../CONTRIBUTING.md#duplicate-issue-check)을 따릅니다.
 
-## 이슈 요구사항 합의
+## Issue requirements agreement
 
 Issue Pickup 시 요구사항을 검토하고 모호한 요구사항·범위·완료 조건을 정제합니다.
 이 단계에서 기존 Agent Workpad를 확인하고 없으면 생성합니다.
@@ -45,7 +45,7 @@ Issue Pickup 시 요구사항을 검토하고 모호한 요구사항·범위·�
 실행 로그를 누적하거나 별도의 완료 요약 코멘트를 생성하지 않습니다.
 복사 구조는 [Workpad 템플릿](../.github/workpad_template.md)을 사용합니다.
 
-### 생성과 재개
+### Creation and resumption
 
 - 이슈 댓글의 `## Agent Workpad` 제목으로 기존 코멘트를 찾습니다.
   있으면 해당 코멘트 ID로 갱신하고, 없음을 확인한 경우에만 템플릿으로 생성합니다.
@@ -56,7 +56,7 @@ Issue Pickup 시 요구사항을 검토하고 모호한 요구사항·범위·�
 - 주 작업 에이전트가 Workpad를 관리합니다.
   독립 리뷰 에이전트는 같은 코멘트를 동시에 편집하지 않습니다.
 
-### 기록과 갱신
+### Records and updates
 
 | 섹션 | 역할 |
 |------|------|
@@ -78,7 +78,7 @@ Workpad 본문은 Issue·PR과 동일하게 no wrap으로 작성합니다.
 연속된 리스트 항목 사이에는 빈 줄을 넣지 않습니다.
 제목·섹션·코드 블록을 구분하는 데 필요한 빈 줄은 유지합니다.
 
-### 반영 기준 HEAD
+### Reference HEAD
 
 Workpad 제목 바로 아래의 `text` 코드 블록에 `HEAD: <short-sha>`를 기록합니다.
 실제 저장소 상태와 대조한 기준 커밋의 짧은 SHA이며 hostname·작업 경로는 넣지 않습니다.
@@ -91,7 +91,7 @@ SHA가 같아도 미커밋 변경을 확인해야 합니다.
 기준 SHA는 모든 검증이 해당 커밋에서 통과했다는 뜻이 아닙니다.
 영향받는 검증이 남으면 해당 항목을 미완료로 유지합니다.
 
-## 검증과 독립 리뷰
+## Validation and independent review
 
 Acceptance Criteria의 완료 표시는 Validation의 실제 결과와 근거로 판단합니다.
 최종 완료 판단에서는 합의된 Scope·Tasks·기타 제약의 준수 여부도 대조합니다.
@@ -102,20 +102,21 @@ Acceptance Criteria의 완료 표시는 Validation의 실제 결과와 근거로
 사람의 판단이 필요한 사항은 합의한 뒤 진행합니다.
 최종 Merge는 사람이 수행합니다.
 
-## 결과 기록과 종료
+## Outcome and closure
 
 PR 준비 완료 시 이슈의 Outcome을 기록합니다.
 PR 없이 끝나는 작업은 종료 판단 시 기록합니다.
 병합·운영 확인으로 결과가 달라지면 갱신합니다.
-기록할 내용과 근거의 수준은 [이슈·PR 작성 기준](../CONTRIBUTING.md#이슈pr-템플릿-작성)을 따릅니다.
+기록할 내용과 근거의 수준은
+[이슈·PR 작성 기준](../CONTRIBUTING.md#issue-and-pr-templates)을 따릅니다.
 Workpad의 상세 계획·진행 기록은 Outcome에 중복 작성하지 않습니다.
-장기적으로 유지할 설계 결정과 시스템 구조는 기존 [문서 계층 정책](../CONTRIBUTING.md#문서-계층과-클래스명)을 따릅니다.
+장기적으로 유지할 설계 결정과 시스템 구조는 기존 [문서 계층 정책](../CONTRIBUTING.md#document-layers-and-class-names)을 따릅니다.
 
 Draft 단계에서 작성한 수치·상태 서술은 조사 시점 값일 수 있습니다.
 병합 직전에는 PR 본문의 테스트 개수·검증 여부·계산값 등을 최신 diff·테스트 결과와 다시 대조합니다.
 조사 중 작성한 임시값이 최종 이력에 남지 않도록 확인합니다.
 
-## 적용 시점
+## Applicability
 
 Agent Workpad 도입 변경이 병합된 이후 새로 착수하는 이슈부터 적용합니다.
 생성일과 무관하게 머지 전에 생성됐어도 미착수인 이슈는 포함합니다.
